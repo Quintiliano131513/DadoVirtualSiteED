@@ -1,0 +1,35 @@
+/* estilo global */
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #0a2766;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+/* estilo do cabeçalho */
+header{
+    background-color: #021146;
+    color: white;
+    padding: 20px 0;
+}
+/* estilo do título */
+h1{
+    margin: 20px;
+    font-size: 50px;
+}
+/* estilo do parágrafo */
+p{
+    color: white;
+}
+/* estilo do botão */
+button{
+    background-color: #0b2faf;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-top: 20px;
+}
+/* estilo do botão ao passar o mouse */

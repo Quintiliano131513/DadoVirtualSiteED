@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dado Virtual NomeJogo</title>
+    <link rel="stylesheet" href="design.css">
+</head>
+<body>
+    <main>
+     <section>
+        <div>
+        <!--titulo do dado-->
+        <header>
+            <h1>Dado Virtual</h1>
+        </header>
+        <br>
+        <links>
+            <div>
+                 <a href="dupla.html">Dado para Dupla</a>
+            </div>
+           
+            <style>
+                a {
+                    text-align: center;
+                    color: rgb(240, 240, 240);
+                    
+                }
+            </style>
+        </links>
+
+        <!--botão de rolar o dado-->
+        <section>
+            <p>Clique no botão para rolar o dado:</p>
+            <button id="rollButton">Rolar Dado</button>
+            <p id="result"></p>
+            <p id="timer"></p>
+            <img id="dadoImg" src="dado1.png" alt="Imagem do dado" width="400">
+        </section>
+
+        <!--local de script para a rolagem do dado-->
+        <script>
+            document.getElementById('rollButton').addEventListener('click', function() {
+                const result = Math.floor(Math.random() * 6) + 1;
+                document.getElementById('result').textContent = 'Você rolou um: ' + result;
+            });
+        </script>
+        <!--fim-->
+        </div>
+        <!--fim div-->
+
+        <!--parte onde o dado fica-->
+        <div>
+            <script>
+            document.getElementById('rollButton').addEventListener('click', function() {
+                const result = Math.floor(Math.random() * 6) + 1;
+                document.getElementById('result').textContent = 'Você rolou um: ' + result;
+                document.getElementById('dadoImg').src = 'dado' + result + '.png';
+            });
+        </script>
+        
+
+        <script>
+    function startTimer(duration, display, callback) {
+        let timer = duration, minutes, seconds;
+        const interval = setInterval(function () {
+            minutes = Math.floor(timer / 60);
+            seconds = timer % 60;
+            display.textContent = 
+                (minutes < 10 ? "0" : "") + minutes + ":" + 
+                (seconds < 10 ? "0" : "") + seconds;
+            if (--timer < 0) {
+                clearInterval(interval);
+                if (callback) callback();
+            }
+        }, 1000);
+    }
+
+    document.getElementById('rollButton').addEventListener('click', function() {
+        const result = Math.floor(Math.random() * 6) + 1;
+        document.getElementById('result').textContent = 'Você rolou um: ' + result;
+        document.getElementById('dadoImg').src = 'dado' + result + '.png';
+
+        const timerDisplay = document.getElementById('timer');
+        // Timer de 1 minuto
+        startTimer(60, timerDisplay, function() {
+            // Timer de 5 segundos
+            startTimer(5, timerDisplay, function() {
+                // Timer de 15 segundos
+                startTimer(15, timerDisplay, function() {
+                    timerDisplay.textContent = "Fim dos timers!";
+                });
+            });
+        });
+    });
+</script>
+        </div>
+        </section>
+        <!--fim section geral-->
+    </main>
+</body>
+</html>
